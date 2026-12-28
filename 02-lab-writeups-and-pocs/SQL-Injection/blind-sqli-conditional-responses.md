@@ -46,11 +46,11 @@ Used `SUBSTRING()` to ask about individual characters of the admin's password:
 
 Did a manual binary search on the first character just to make sure I actually understood what was happening instead of just letting a tool do it blindly (highly recommend doing this at least once — way easier to explain in an interview than "I ran a tool").
 
-Manually narrowed it down: `> 'm` → true, `> 't'` → true, `> 'w'` → true, `> 'y'` → true, `= 'z'` → confirmed. First char is `z`.
+I narrowed it down with `>` comparisons (each true answer cuts the range), then confirmed the character with `=`.
 
 ## Step 3 — automate the rest with Intruder
 
-Doing this by hand for a 20-character password would've taken forever (and the 2nd character wasn't even a letter — it was `9`, so lowercase-only wouldn't have caught it anyway). Set up Burp Intruder:
+Doing this by hand for a 20-character password would've taken forever, and the password can contain numbers too, so checking only lowercase letters isn't enough. Set up Burp Intruder:
 
 - Sent the request with a placeholder at the position I was testing: `...),N,1) = '§X§`
 - Payload list: a-z, A-Z, 0-9 (Community Edition doesn't have the "numbers" payload generator Pro has, so had to paste this in manually — annoying but whatever, free tool)
