@@ -53,7 +53,7 @@ Fix: scope it to exactly one row.
 ' AND (SELECT CASE WHEN SUBSTR(password,1,1)='a' THEN TO_CHAR(1/0) ELSE NULL END FROM users WHERE username='administrator')='a
 ```
 
-Also swapped `SUBSTRING` for `SUBSTR` while I was at it — Oracle uses a different function name than the lab's description implies by default, another one straight from the cheat sheet.
+There was actually a second bug too: I had written `SUBSTRING()`, but Oracle only has `SUBSTR()`. That alone would give a 500 on every payload, so both problems had to be fixed before the results made sense.
 
 After the fix: clean mix of 200s and one 500 per position, exactly what I expected.
 
